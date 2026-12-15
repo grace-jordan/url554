@@ -2,10 +2,11 @@ import process from 'node:process';
 import mongoose from 'mongoose';
 
 export async function connectToDatabase() {
-  if (!process.env.MONGODB_URI) {
-    throw new Error('MONGODB_URI is required');
+  const uri = process.env.MONGODB_URI || process.env.MONGO_URL;
+  if (!uri) {
+    throw new Error('MONGODB_URI (or MONGO_URL) is required');
   }
 
-  await mongoose.connect(process.env.MONGODB_URI);
+  await mongoose.connect(uri);
   console.log('Connected to MongoDB');
 }
