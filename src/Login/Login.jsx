@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiRequest } from '../api';
+import '../logReg/logReg.css';
 
 function Login() {
   const navigate = useNavigate();
@@ -31,27 +32,33 @@ function Login() {
   };
 
   return (
-    <div>
-      <p>
-        <Link to="/" id="link">Home</Link>
-      </p>
-      <h1>Login Here</h1>
-      <form id="loginForm" onSubmit={handleSubmit}>
+    <div className="authPage">
+      <header className="authTopBar">
+        <div className="authTopBarInner">
+          <h1 className="authBrand">URL Shortener</h1>
+          <Link to="/" id="link" className="backHomeLink">Home</Link>
+        </div>
+      </header>
+      <main className="authMain">
+        <div className="authCard">
+          <h2>Log in</h2>
+          <p className="authSubtext">Welcome back. Sign in to manage your links.</p>
+          {message && <p className="authNotice authNoticeError" role="alert">{message}</p>}
+          <form className="authForm" id="loginForm" onSubmit={handleSubmit}>
         {/* Updated label to satisfy your requirement for username or email */}
         <label htmlFor="loginIdentity">Username or Email:</label>
         <input type="text" id="loginIdentity" name="loginIdentity" required />
-        <br />
-        
+                
         <label htmlFor="password">Password:</label>
         <input type="password" id="password" name="password" required />
-        <br />
-        
-        <button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Signing in...' : 'Login'}</button>
+                
+        <button type="submit" className="authSubmitButton" disabled={isSubmitting}>{isSubmitting ? 'Signing in...' : 'Login'}</button>
       </form>
-      {message && <p role="alert">{message}</p>}
-      <p>
-        Don't have an account? <Link to="/register">Register here</Link>
-      </p>
+          <p className="authSubtext" style={{ marginTop: 16 }}>
+            Don't have an account? <Link to="/register">Register here</Link>
+          </p>
+        </div>
+      </main>
     </div>
   );
 }

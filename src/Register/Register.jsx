@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiRequest } from '../api';
+import '../logReg/logReg.css';
 
 function Registration() {
   const navigate = useNavigate();
@@ -39,42 +40,44 @@ function Registration() {
   };
 
   return (
-    <div>
-      <p>
-        <Link to="/" id="link">Home</Link>
-      </p>
-      <h1>Register Here</h1>
-      <form id="registrationForm" onSubmit={handleSubmit}>
+    <div className="authPage">
+      <header className="authTopBar">
+        <div className="authTopBarInner">
+          <h1 className="authBrand">URL Shortener</h1>
+          <Link to="/" id="link" className="backHomeLink">Home</Link>
+        </div>
+      </header>
+      <main className="authMain">
+        <div className="authCard">
+          <h2>Create an account</h2>
+          <p className="authSubtext">Sign up to save and manage your shortened links.</p>
+          {message && <p className="authNotice authNoticeError" role="alert">{message}</p>}
+          <form className="authForm" id="registrationForm" onSubmit={handleSubmit}>
         <label htmlFor="newUsername">Username:</label>
         <input type="text" id="newUsername" name="newUsername" required />
-        <br />
-        
+                
         <label htmlFor="email">Email:</label>
         <input type="email" id="email" name="email" required />
-        <br />
-        
+                
         <label htmlFor="confirmEmail">Confirm Email:</label>
         <input type="email" id="confirmEmail" name="confirmEmail" required />
-        <br />
-        
+                
         <label htmlFor="firstName">First Name:</label>
         <input type="text" id="firstName" name="firstName" required />
-        <br />
-        
+                
         <label htmlFor="lastName">Last Name:</label>
         <input type="text" id="lastName" name="lastName" required />
-        <br />
-        
+                
         <label htmlFor="newPassword">Password:</label>
         <input type="password" id="newPassword" name="newPassword" required />
-        <br />
-        
-        <button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Creating account...' : 'Register'}</button>
+                
+        <button type="submit" className="authSubmitButton" disabled={isSubmitting}>{isSubmitting ? 'Creating account...' : 'Register'}</button>
       </form>
-      {message && <p role="alert">{message}</p>}
-      <p>
-        Already have an account? <Link to="/login">Login here</Link>
-      </p>
+          <p className="authSubtext" style={{ marginTop: 16 }}>
+            Already have an account? <Link to="/login">Login here</Link>
+          </p>
+        </div>
+      </main>
     </div>
   );
 }

@@ -1,1 +1,184 @@
+.authPage {
+	min-height: 100vh;
+	background: radial-gradient(circle at 90% 0%, rgba(124, 58, 237, 0.14), transparent 45%),
+		radial-gradient(circle at 0% 100%, rgba(37, 99, 235, 0.12), transparent 40%),
+		var(--bg);
+}
+
+.authTopBar {
+	border-bottom: 1px solid var(--border);
+	background: rgba(240, 244, 255, 0.9);
+	backdrop-filter: blur(12px);
+}
+
+.authTopBarInner {
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 14px 20px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.authBrand {
+	margin: 0;
+	color: var(--accent);
+	letter-spacing: -0.02em;
+	font-size: 1.35rem;
+	font-weight: 800;
+}
+
+.backHomeLink {
+	color: var(--text-secondary);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 8px 12px;
+	font-weight: 600;
+	transition: all 0.18s ease;
+}
+
+.backHomeLink:hover {
+	color: var(--accent);
+	border-color: var(--accent);
+	background: var(--accent-soft);
+}
+
+.authMain {
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 56px 20px;
+	display: flex;
+	justify-content: center;
+}
+
+.authCard {
+	width: 100%;
+	max-width: 480px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 18px;
+	padding: 26px;
+	box-shadow: 0 14px 40px rgba(37, 99, 235, 0.12);
+}
+
+.authTabs {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 8px;
+	padding: 6px;
+	border-radius: 12px;
+	border: 1px solid var(--border);
+	background: var(--surface-muted);
+}
+
+.authTab {
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--muted);
+	font-weight: 700;
+	padding: 10px;
+	cursor: pointer;
+	transition: all 0.18s ease;
+}
+
+.authTab.active {
+	color: #fff;
+	background: linear-gradient(120deg, var(--accent) 0%, #4f46e5 100%);
+	box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+.authCard h2 {
+	margin: 18px 0 6px;
+	color: var(--text);
+	letter-spacing: -0.02em;
+}
+
+.authSubtext {
+	margin: 0;
+	color: var(--muted);
+}
+
+.authNotice {
+	margin: 16px 0;
+	border-radius: 10px;
+	border: 1px solid #c7dcff;
+	background: #ecf3ff;
+	color: #114fbe;
+	padding: 10px 12px;
+	font-size: 0.92rem;
+}
+
+.authNoticeError {
+	border-color: #f6b9bd;
+	background: #fff1f3;
+	color: var(--danger-text);
+}
+
+.authForm {
+	margin-top: 16px;
+	display: grid;
+	gap: 10px;
+}
+
+.authForm label {
+	font-weight: 700;
+	font-size: 0.9rem;
+	color: var(--text-secondary);
+}
+
+.authForm input {
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--surface-muted);
+	padding: 10px 12px;
+	color: var(--text);
+	outline: none;
+	transition: all 0.18s ease;
+}
+
+.authForm input:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+	background: #fff;
+}
+
+.authSubmitButton {
+	margin-top: 10px;
+	border: 0;
+	border-radius: 10px;
+	padding: 12px;
+	color: #fff;
+	font-weight: 700;
+	cursor: pointer;
+	background: linear-gradient(120deg, var(--accent) 0%, #4f46e5 100%);
+	box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.authSubmitButton:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 12px 30px rgba(37, 99, 235, 0.34);
+}
+
+.authInlineButton {
+	border: 0;
+	background: transparent;
+	color: var(--accent);
+	font-size: 0.9rem;
+	font-weight: 700;
+	justify-self: start;
+	padding: 0;
+	cursor: pointer;
+}
+
+.authInlineButton:hover {
+	text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+	.authCard {
+		padding: 20px;
+	}
+}
 

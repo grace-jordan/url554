@@ -1,6 +1,5 @@
 import './App.css'
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
-import 'bootstrap/dist/css/bootstrap.min.css';
 import Landing from './Landing/landing';
 import Login from './Login/Login';
 import Registration from './Register/Register';
